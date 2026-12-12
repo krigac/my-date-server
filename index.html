@@ -75,7 +75,7 @@
             transition: bottom 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             box-shadow: 0 -10px 30px rgba(0,0,0,0.8); color: white;
         }
-        .panel.open { bottom: 0; }
+        .panel.open { bottom: 30px; }
         .panel h3 { margin-top: 0; color: #ffb6c1; font-style: italic; }
 
         #wish-input {
@@ -455,7 +455,7 @@
             const wishText = document.getElementById('wish-input').value.trim();
             if (!wishText) { showToast("Напиши хотя бы слово..."); return; }
             
-            fetch('http://127.0.0.1:5000/send_wish', {
+            fetch('https://my-date-server.onrender.com/send_wish', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ text: wishText })
@@ -732,11 +732,16 @@
 
         const introHtml = '<div style="text-align:center; margin-top: 50px; color: #8b5a2b;"><h2>Моя книга для тебя</h2><p>Выбери главу на правой странице...</p></div>';
 
-        function openBook() {
+       function openBook() {
             closeAllPanels();
-            overlay.style.display = 'flex';
-            setTimeout(() => { overlay.classList.add('open'); }, 10);
-            resetBook();
+            let overlay = document.getElementById('book-overlay');
+            if (overlay) {
+                overlay.style.display = 'flex';
+                setTimeout(() => { overlay.classList.add('open'); }, 10);
+                resetBook();
+            } else {
+                alert("Ошибка: блок книги не найден в HTML!");
+            }
         }
 
         function resetBook() {

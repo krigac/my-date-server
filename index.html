@@ -66,20 +66,20 @@
         #moon-click-zone { position: absolute; top: 8%; left: 50%; width: 10%; height: 15%; z-index: 20; cursor: pointer; }
         #pillow-click-zone { position: absolute; top: 45%; left: 10%; width: 15%; height: 15%; z-index: 20; cursor: pointer; }
 
-        /* --- ПАНЕЛИ --- */
+        /* --- ПАНЕЛИ (ПЛЕЕР, ЖЕЛАНИЯ, КОФЕ) --- */
         .panel {
             position: absolute; bottom: -100%; left: 50%; transform: translateX(-50%);
             width: 90%; max-width: 500px; background: rgba(20, 25, 40, 0.95);
             border: 2px solid #ffb6c1; border-radius: 15px 15px 0 0;
-            padding: 30px; box-sizing: border-box; text-align: center; z-index: 1000;
+            padding: 20px; box-sizing: border-box; text-align: center; z-index: 1000;
             transition: bottom 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             box-shadow: 0 -10px 30px rgba(0,0,0,0.8); color: white;
         }
-        .panel.open { bottom: 100px; }
-        .panel h3 { margin-top: 0; color: #ffb6c1; font-style: italic; }
+        .panel.open { bottom: 0; }
+        .panel h3 { margin-top: 0; color: #ffb6c1; font-style: italic; font-size: 20px;}
 
         #wish-input {
-            width: 100%; padding: 15px; border-radius: 8px; border: none;
+            width: 100%; padding: 12px; border-radius: 8px; border: none;
             font-family: 'Georgia', serif; font-size: 16px; margin-bottom: 15px;
             box-sizing: border-box; background: #f4e4c1; color: #2b1d14;
         }
@@ -93,48 +93,50 @@
 
         .coffee-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
         .coffee-btn {
-            padding: 15px; border: 2px solid #555; border-radius: 8px;
+            padding: 12px; border: 2px solid #555; border-radius: 8px;
             background: transparent; color: white; font-size: 16px; cursor: pointer;
             font-family: 'Georgia', serif; transition: 0.3s;
         }
         .coffee-btn:hover { border-color: #ffb6c1; background: rgba(255,182,193,0.1); }
 
+        /* ПЛЕЕР */
         .player-header {
-            display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 20px;
+            display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 15px;
         }
         .vinyl-icon {
-            width: 50px; height: 50px; background: #111; border-radius: 50%;
+            width: 40px; height: 40px; background: #111; border-radius: 50%;
             border: 3px solid #333; position: relative; display: flex; align-items: center; justify-content: center;
             background-image: repeating-radial-gradient(circle, #222, #222 2px, #111 3px, #111 4px);
             transition: transform 0.3s ease;
         }
         .vinyl-icon::after {
-            content: ''; width: 14px; height: 14px; background: #ffb6c1; border-radius: 50%;
+            content: ''; width: 10px; height: 10px; background: #ffb6c1; border-radius: 50%;
             border: 2px solid #fff;
         }
         .vinyl-icon.playing { animation: spin 2s linear infinite; }
         @keyframes spin { 100% { transform: rotate(360deg); } }
 
         .playlist { 
-            display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; text-align: left; 
-            max-height: 50vh; overflow-y: auto; padding-right: 5px;
+            display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; text-align: left; 
+            max-height: 40vh; overflow-y: auto; padding-right: 5px;
         }
-        .playlist::-webkit-scrollbar { width: 6px; }
+        .playlist::-webkit-scrollbar { width: 4px; }
         .playlist::-webkit-scrollbar-track { background: #222; border-radius: 4px; }
         .playlist::-webkit-scrollbar-thumb { background: #d63384; border-radius: 4px; }
 
         .music-track {
             display: flex; justify-content: space-between; align-items: center;
-            padding: 15px; border: 1px solid #444; border-radius: 8px;
+            padding: 10px; border: 1px solid #444; border-radius: 8px;
             background: rgba(0,0,0,0.3); cursor: pointer; transition: 0.3s;
         }
         .music-track:hover { border-color: #ffb6c1; background: rgba(255,182,193,0.1); }
         .music-track.active { border-color: #d63384; background: rgba(214,51,132,0.2); }
         .track-info { display: flex; flex-direction: column; }
-        .track-title { font-weight: bold; font-size: 16px; color: #f4e4c1; }
-        .track-artist { font-size: 12px; color: #aaa; margin-top: 4px; }
-        .play-icon { font-size: 20px; color: #ffb6c1; }
+        .track-title { font-weight: bold; font-size: 14px; color: #f4e4c1; }
+        .track-artist { font-size: 11px; color: #aaa; margin-top: 2px; }
+        .play-icon { font-size: 16px; color: #ffb6c1; margin-left: 5px;}
 
+        /* ПОДАРОК */
         #gift-overlay {
             display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0,0,0,0.85); z-index: 2000; justify-content: center; align-items: center;
@@ -143,37 +145,39 @@
         #gift-overlay.open { display: flex; opacity: 1; }
 
         .gift-box {
-            position: relative; width: 150px; height: 150px; background: #d63384; 
+            position: relative; width: 120px; height: 120px; background: #d63384; 
             border-radius: 10px; cursor: pointer; animation: floatGift 2s infinite alternate;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
         .gift-lid {
-            position: absolute; top: -30px; left: -10px; width: 170px; height: 40px; 
+            position: absolute; top: -25px; left: -10px; width: 140px; height: 35px; 
             background: #a32461; border-radius: 5px; transition: transform 0.5s;
         }
-        .gift-ribbon-v { position: absolute; top: 0; left: 60px; width: 30px; height: 100%; background: #ffb6c1; }
-        .gift-ribbon-h { position: absolute; top: 60px; left: 0; width: 100%; height: 30px; background: #ffb6c1; }
-        .gift-bow { position: absolute; top: -50px; left: 45px; width: 60px; height: 30px; background: #ffb6c1; border-radius: 50% 50% 0 0; }
+        .gift-ribbon-v { position: absolute; top: 0; left: 50px; width: 20px; height: 100%; background: #ffb6c1; }
+        .gift-ribbon-h { position: absolute; top: 50px; left: 0; width: 100%; height: 20px; background: #ffb6c1; }
+        .gift-bow { position: absolute; top: -40px; left: 35px; width: 50px; height: 25px; background: #ffb6c1; border-radius: 50% 50% 0 0; }
         @keyframes floatGift { 0% { transform: translateY(0); } 100% { transform: translateY(-15px); } }
 
-        .teddy-bear { display: none; font-size: 100px; margin-top: 20px; animation: popOut 0.5s ease-out; }
-        .gift-text { display: none; color: #fff; font-size: 24px; font-family: 'Georgia', serif; text-align: center; margin-top: 20px; max-width: 80%; line-height: 1.5; animation: fadeUp 1s ease-in-out; }
+        .teddy-bear { display: none; font-size: 80px; margin-top: 20px; animation: popOut 0.5s ease-out; }
+        .gift-text { display: none; color: #fff; font-size: 20px; font-family: 'Georgia', serif; text-align: center; margin-top: 20px; max-width: 80%; line-height: 1.5; animation: fadeUp 1s ease-in-out; }
         @keyframes popOut { 0% { transform: scale(0); opacity: 0; } 80% { transform: scale(1.2); } 100% { transform: scale(1); opacity: 1; } }
         @keyframes fadeUp { 0% { transform: translateY(20px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
 
         #toast-message {
-            position: absolute; top: 20%; left: 50%; transform: translateX(-50%) translateY(-20px);
+            position: absolute; top: 10%; left: 50%; transform: translateX(-50%) translateY(-20px);
             background: rgba(244, 228, 193, 0.95); color: #2b1d14;
-            padding: 15px 30px; border-radius: 30px; font-size: 20px; font-family: 'Georgia', serif;
+            padding: 15px 25px; border-radius: 30px; font-size: 18px; font-family: 'Georgia', serif;
             font-weight: bold; box-shadow: 0 10px 20px rgba(0,0,0,0.5);
-            opacity: 0; transition: all 0.5s; pointer-events: none; z-index: 2100;
+            opacity: 0; transition: all 0.5s; pointer-events: none; z-index: 3000;
         }
         #toast-message.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-        /* --- КНИГА --- */
+        /* --- КНИГА (z-index 5000, чтобы быть поверх всего) --- */
         #book-overlay {
             display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.8); z-index: 100; justify-content: center; align-items: center;
+            background: rgba(0,0,0,0.85); 
+            z-index: 5000; /* САМЫЙ ВЫСОКИЙ СЛОЙ */
+            justify-content: center; align-items: center;
             opacity: 0; transition: opacity 0.5s;
         }
         #book-overlay.open { display: flex; opacity: 1; }
@@ -192,8 +196,8 @@
         }
         
         .page {
-            width: 50%; padding: 40px; box-sizing: border-box; font-family: 'Georgia', serif;
-            font-size: 18px; line-height: 1.8; color: #2b1d14; position: relative; overflow-y: auto; 
+            width: 50%; padding: 30px; box-sizing: border-box; font-family: 'Georgia', serif;
+            font-size: 16px; line-height: 1.6; color: #2b1d14; position: relative; overflow-y: auto;
             background: linear-gradient(to right, #f4e4c1, #fdf5e6);
         }
         .page.left { border-right: 1px solid rgba(0,0,0,0.1); }
@@ -205,7 +209,6 @@
             backface-visibility: hidden;
             position: relative;
             z-index: 5;
-            overflow-y: hidden;
         }
 
         #page-right.flipped {
@@ -214,14 +217,10 @@
             pointer-events: none;
         }
 
-        .page::-webkit-scrollbar { width: 6px; }
-        .page::-webkit-scrollbar-track { background: transparent; }
-        .page::-webkit-scrollbar-thumb { background: #c2a07b; border-radius: 4px; }
-
         .chapter-btn {
             display: block; width: 100%; text-align: left; background: transparent;
             border: none; border-bottom: 1px solid rgba(0,0,0,0.1); padding: 15px 10px;
-            font-family: 'Georgia', serif; font-size: 20px; color: #5a3a22; cursor: pointer;
+            font-family: 'Georgia', serif; font-size: 18px; color: #5a3a22; cursor: pointer;
             transition: background 0.2s;
         }
         .chapter-btn:hover { background: rgba(90, 58, 34, 0.1); }
@@ -233,12 +232,12 @@
         @keyframes blink { 50% { opacity: 0; } }
 
         .book-controls {
-            position: absolute; bottom: -70px; left: 50%; transform: translateX(-50%);
-            display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; width: 100%;
+            position: absolute; bottom: -60px; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; width: 100%;
             z-index: 20;
         }
         .book-btn {
-            padding: 10px 20px; font-size: 16px; font-weight: bold; font-family: 'Georgia', serif;
+            padding: 8px 15px; font-size: 14px; font-weight: bold; font-family: 'Georgia', serif;
             color: #fff; background: #7a1b1b; border: none; border-radius: 3px; cursor: pointer;
             box-shadow: 0 4px 10px rgba(0,0,0,0.5); display: none;
         }
@@ -283,13 +282,13 @@
         </div>
         <div class="teddy-bear" id="teddy-bear">🧸</div>
         <div class="gift-text" id="gift-text">
-            Спасибо, что ты есть.<br>А у тебя мэдвэдь. Ты мой самый любимый человек ❤️
+            Спасибо, что ты есть.<br>Ты мой самый любимый человек ❤️
         </div>
     </div>
 
     <div id="wish-panel" class="panel">
         <h3 id="wish-title">Загадай желание... ✨</h3>
-        <p style="font-size: 14px; color: #ccc; margin-bottom: 20px;" id="wish-subtitle">Оно улетит прямо ко мне в Telegram.</p>
+        <p style="font-size: 13px; color: #ccc; margin-bottom: 15px;" id="wish-subtitle">Оно улетит прямо ко мне в Telegram.</p>
         <input type="text" id="wish-input" placeholder="Напиши что-нибудь...">
         <div class="wish-buttons">
             <button class="wish-btn" id="send-wish-btn" onclick="sendWish()">Отправить</button>
@@ -310,46 +309,37 @@
     <div id="music-panel" class="panel">
         <div class="player-header">
             <div class="vinyl-icon" id="vinyl-icon"></div>
-            <h3 style="margin: 0;">плейлист</h3>
-        </div>
-        
-            <!-- Плеер со ссылками на Catbox -->
-    <div id="music-panel" class="panel">
-        <div class="player-header">
-            <div class="vinyl-icon" id="vinyl-icon"></div>
             <h3 style="margin: 0;">Наш плейлист</h3>
         </div>
         
         <div class="playlist">
             <div class="music-track" onclick="playMusic('https://files.catbox.moe/9hu6de.mp3', this)">
-                <div class="track-info"><span class="track-title">Твоя любимая</span><span class="track-artist">Помнишь как я пытался ее угадать?</span></div>
+                <div class="track-info"><span class="track-title">Твоя любимая</span><span class="track-artist">Помнишь как я угадывал ее?</span></div>
                 <div class="play-icon">▶</div>
             </div>
             <div class="music-track" onclick="playMusic('https://files.catbox.moe/m2hqas.mp3', this)">
-                <div class="track-info"><span class="track-title">База баз</span><span class="track-artist">Надеюсь услышим ее в живую</span></div>
+                <div class="track-info"><span class="track-title">База баз</span><span class="track-artist">надеюсь скоро услышим в живую</span></div>
                 <div class="play-icon">▶</div>
             </div>
             <div class="music-track" onclick="playMusic('https://files.catbox.moe/pxn9vn.mp3', this)">
-                <div class="track-info"><span class="track-title">еще одна твоя любимка</span><span class="track-artist">Все таки едем</span></div>
+                <div class="track-info"><span class="track-title">Еще одна твоя любимая</span><span class="track-artist">ждем концерт</span></div>
                 <div class="play-icon">▶</div>
             </div>
             <div class="music-track" onclick="playMusic('https://files.catbox.moe/teax26.mp3', this)">
-                <div class="track-info"><span class="track-title">Надо как-то разнообразить вайб</span><span class="track-artist">Кстати концерты с этой песней тоже есть</span></div>
+                <div class="track-info"><span class="track-title">Ну надо разнообразить вайб</span><span class="track-artist">надеюсь к ним на концерт тоже съездим</span></div>
                 <div class="play-icon">▶</div>
             </div>
             <div class="music-track" onclick="playMusic('https://files.catbox.moe/beppu5.mp3', this)">
-                <div class="track-info"><span class="track-title">А это от меня</span><span class="track-artist">Эта песня о моих чувствах к тебе</span></div>
+                <div class="track-info"><span class="track-title">а это от меня</span><span class="track-artist">она описывает мои чувства к тебе</span></div>
                 <div class="play-icon">▶</div>
             </div>
             <div class="music-track" onclick="playMusic('https://files.catbox.moe/xqrc87.mp3', this)">
-                <div class="track-info"><span class="track-title">Это тоже от меня</span><span class="track-artist">Эта песня о том что ради тебя я готов на все</span></div>
+                <div class="track-info"><span class="track-title">тоже от меня</span><span class="track-artist">она описывает то что ради тебя я готов на все</span></div>
                 <div class="play-icon">▶</div>
             </div>
-            
-            <!-- 7-я песня: Секретная (вместо музыки - запрос в ТГ) -->
-            <div class="music-track" onclick="askForSong()">
-                <div class="track-info"><span class="track-title">Мелодия</span><span class="track-artist">Нажми, чтобы подсказать мне</span></div>
-                <div class="play-icon">✉️</div>
+            <div class="music-track" onclick="playMusic('https://files.catbox.moe/8xw885.mp3', this)">
+                <div class="track-info"><span class="track-title">Воспоминания</span><span class="track-artist">я долго пытался вспомнить и найти мелодию, но не смог...</span></div>
+                <div class="play-icon">▶</div>
             </div>
         </div>
         <button class="wish-btn" id="close-wish-btn" onclick="closeMusicPanel()">Свернуть плеер</button>
@@ -364,9 +354,9 @@
             <div class="page right" id="page-right">
                 <div id="menu-content">
                     <h3 style="text-align: center; margin-top: 0;">Содержание</h3>
-                    <button class="chapter-btn" onclick="startChapter(0)">Глава 1. пасхалки</button>
-                    <button class="chapter-btn" onclick="startChapter(1)">Глава 2. Исповедь..</button>
-                    <button class="chapter-btn" onclick="startChapter(2)">Глава 3. Почему ты?</button>
+                    <button class="chapter-btn" onclick="startChapter(0)">Глава 1. Твои пасхалки</button>
+                    <button class="chapter-btn" onclick="startChapter(1)">Глава 2. Исповедь</button>
+                    <button class="chapter-btn" onclick="startChapter(2)">Глава 3. Ты — мой главный человек</button>
                     <button class="chapter-btn" onclick="startChapter(3)">Эпилог</button>
                 </div>
                 <div id="blank-page" style="display: none;"></div>
@@ -423,7 +413,11 @@
         setInterval(createShootingStar, 8000);
         setTimeout(createShootingStar, 2000);
 
-        function closeAllPanels() { document.querySelectorAll('.panel').forEach(p => p.classList.remove('open')); }
+        // --- ФУНКЦИИ ЗАКРЫТИЯ/ОТКРЫТИЯ ПАНЕЛЕЙ ---
+        function closeAllPanels() { 
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('open')); 
+        }
+
         let currentPanelContext = 'wish'; 
 
         function openPanel(context) {
@@ -455,6 +449,7 @@
             const wishText = document.getElementById('wish-input').value.trim();
             if (!wishText) { showToast("Напиши хотя бы слово..."); return; }
             
+            // ССЫЛКА НА RENDER (не забудь заменить на свою актуальную!)
             fetch('https://my-date-server.onrender.com/send_wish', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -465,7 +460,7 @@
                     showToast(currentPanelContext === 'wish' ? "Желание улетело! ✨" : "Письмо доставлено! ✉️");
                 } else { showToast("Ошибка при отправке..."); }
             })
-            .catch(error => { showToast("Нет связи с сервером. Запусти Python!"); })
+            .catch(error => { showToast("Нет связи с сервером."); })
             .finally(() => { closeWishPanel(); });
         }
 
@@ -474,13 +469,19 @@
         function closeCoffeePanel() { coffeePanel.classList.remove('open'); }
         function selectCoffee(type, icon) { showToast("Отличный выбор: " + type + " " + icon); closeCoffeePanel(); }
 
+        // --- ПЛЕЕР ---
         const musicPanel = document.getElementById('music-panel');
         const audioPlayer = document.getElementById('audio-player');
         const vinyl = document.getElementById('vinyl-icon');
         let currentTrack = null;
 
-        function openMusicPanel() { closeAllPanels(); musicPanel.classList.add('open'); }
-        function closeMusicPanel() { musicPanel.classList.remove('open'); }
+        function openMusicPanel() { 
+            closeAllPanels(); 
+            musicPanel.classList.add('open'); 
+        }
+        function closeMusicPanel() { 
+            musicPanel.classList.remove('open'); 
+        }
 
         function playMusic(fileSrc, element) {
             if (currentTrack === element && !audioPlayer.paused) {
@@ -495,37 +496,27 @@
                 currentTrack.querySelector('.play-icon').textContent = '▶';
             }
             audioPlayer.src = fileSrc;
-            audioPlayer.play().catch(error => { showToast("Ошибка! Не могу найти файл " + fileSrc); });
+            audioPlayer.play().catch(error => { showToast("Ошибка! Не могу найти файл."); });
             element.classList.add('active');
             element.querySelector('.play-icon').textContent = '⏸';
             vinyl.classList.add('playing');
             currentTrack = element;
         }
 
-                function playSecretTrack() {
+        function playSecretTrack() {
             closeAllPanels();
             if (currentTrack) {
                 currentTrack.classList.remove('active');
                 currentTrack.querySelector('.play-icon').textContent = '▶';
             }
-            
-            // Вставляем твою 8-ю ссылку сюда:
             audioPlayer.src = 'https://files.catbox.moe/8xw885.mp3';
-            audioPlayer.play().catch(error => { showToast("Файл music8.mp3 не найден!"); });
-            
+            audioPlayer.play().catch(error => { showToast("Секретный трек не найден!"); });
             vinyl.classList.add('playing');
             currentTrack = null;
             showToast("Секретный трек активирован 🌙");
         }
-         function askForSong() {
-            closeMusicPanel();
-            openPanel('reply');
-            
-            document.getElementById('wish-title').textContent = "Какая твоя любимая песня?";
-            document.getElementById('wish-subtitle').textContent = "Напиши мне, и я добавлю её сюда.";
-            document.getElementById('wish-input').placeholder = "Название песни или исполнитель...";
-        }
 
+        // --- ПОДАРОК ---
         const giftOverlay = document.getElementById('gift-overlay');
         const giftBox = document.getElementById('gift-box');
         
@@ -553,6 +544,7 @@
             setTimeout(() => { giftOverlay.style.display = 'none'; }, 500);
         }
 
+        // --- УВЕДОМЛЕНИЯ ---
         const toast = document.getElementById('toast-message');
         let toastTimeout;
         function showToast(message) {
@@ -562,23 +554,20 @@
             toastTimeout = setTimeout(() => { toast.classList.remove('show'); }, 3000);
         }
 
-        // --- ЛОГИКА КНИГИ ---
+        // --- КНИГА ---
         const chapters = [
             [ 
-                // ГЛАВА 1: ПАСХАЛКИ
                 "Так прежде чем читать дальше, я оставил пару пасхалок для тебя, я подскажу как их найти.", 
                 "1. Любишь кофе? Поверь, он тоже без ума от тебя. Кликни на него ☕", 
                 "2. У подушки тоже есть кое-что для тебя, глянь под ней 🎁", 
                 "3. Горячий кофе и подарок — это, конечно, круто, но мне кажется, как-то тихо? Попробуй потрогать фонарик за стулом, я думаю, он умеет быть громким 🎵", 
                 "4. У тебя есть желания? Попробуй поймать звезду, говорят, они умеют их исполнять ✨", 
                 "5. Луна сегодня красивая, не так ли? Я думаю, у нее тоже что-то есть 🌙", 
-                "6. Есть исследования, которые подтверждают, что книги повышают интеллект. Попробуй нажать на кнопки, а потом на поцелуи 💋", 
-                "7. 7 трек можешь выбрать сама, нажми на кномку написать мне, название, а я его добавлю"
+                "6. Есть исследования, которые подтверждают, что книги повышают интеллект — как обычный, так и эмоциональный. Однако чтобы эмоциональный интеллект был в норме, ученые выяснили, что нужно минимум 5 минут объятий и 10 поцелуев в день. Попробуй нажать на кнопки, а потом на поцелуи 💋" 
             ],
             [ 
-                // ГЛАВА 2: ИСПОВЕДЬ
                 "Знаешь, порою что-то написать так трудно. Вроде есть что, но как — не знаешь. И вот несколько суток сидишь над листком бумаги...",
-                "И ни бэ, ни мэ, ни кукареку. Знаю что ты хотела бы скорее всего обычного разговора, но я какк обычно решил все усложнить. Подумал что-то сделать для тебя",
+                "И ни бэ, ни мэ, ни кукареку.",
                 "Я был во многом идиот. Да и в некоторых вещах остался.",
                 "Но первое, что надо сказать — наверное, прости.",
                 "Знаю. Знаю, ты не раз это слышала, и тебе уже надоело слушать одно и тоже.",
@@ -587,7 +576,7 @@
                 "Ругались, а потом мило мирились вечером на кухне.",
                 "Увидели много стран, побывали во многих местах.",
                 "И я знаю про ту ситуацию... Я знаю, что ты не можешь это простить и не понимаешь, как я мог так поступить.",
-                "Мне очень стыдно за это. Я не хочу оправдываться и говорить, что 'ничего не было', потому что я понимаю, что для тебя это неважно.",
+                "Мне очень стыдно за это. Я не хочу оправдываться словами, что 'ничего не было'. Я понимаю, что для тебя это неважно.",
                 "В тот момент, когда мы расстались, мне было очень больно и одиноко. Я жил, работал, занимался своими делами, но внутри было пусто.",
                 "И как-то так вышло, что жизнь свела меня со старой знакомой. Она призналась мне, что у нее есть чувства.",
                 "Я не начинал с ней встречаться, но я и не пресек это сразу. И я понимаю, что для тебя это выглядит как предательство.",
@@ -634,7 +623,7 @@
                 "31. С тобой я чувствую себя в безопасности.",
                 "32. Ты — мой лучший друг.",
                 "33. То, как ты умеешь находить выход даже из самых сложных ситуаций.",
-                "34. Мне нравится, как ты иногда бываешь упрямой. Это показывает твой характер, хотя иногда это упрямство бывает чуть-чуть многовато.",
+                "34. Мне нравится, как ты иногда бываешь упрямой. Это показывает твойхарактер, хотя иногда это упрямство бывает чуть-чуть многовато.",
                 "35. Твое умение прощать (даже когда я этого не заслуживаю).",
                 "36. Твоя целеустремленность.",
                 "37. Мне нравится делиться с тобой всем, что происходит за день.",
@@ -689,7 +678,7 @@
                 "86. Ты делаешь меня лучше.",
                 "87. Рядом с тобой я не боюсь быть уязвимым, хотя и не знаю пока, как полностью открываться.",
                 "88. Ты моя самая большая поддержка.",
-                "89. Мне нравится, как ты веришь в меня, даже когда я сам в себя не верю.",
+            "89. Мне нравится, как ты веришь в меня, даже когда я сам в себя не верю.",
                 "90. Ты — причина, по которой я хочу просыпаться по утрам.",
                 "91. Мне нравится, как ты смотришь на меня в моменты близости.",
                 "92. Нравится то, как, несмотря на то что про меня говорят, ты все равно веришь в меня.",
@@ -714,7 +703,7 @@
                 "Хотя на самом деле я за тебя очень переживаю, потому что никто в этом мире не значит больше для меня, чем ты, my little joy.",
                 "- Навсегда твой кот."
             ]
-        ]; 
+        ];
 
         let readChapters = {}; 
 
@@ -732,20 +721,17 @@
 
         const introHtml = '<div style="text-align:center; margin-top: 50px; color: #8b5a2b;"><h2>Моя книга для тебя</h2><p>Выбери главу на правой странице...</p></div>';
 
-       function openBook() {
+        function openBook() {
             closeAllPanels();
-            let overlay = document.getElementById('book-overlay');
-            if (overlay) {
-                overlay.style.display = 'flex';
-                setTimeout(() => { overlay.classList.add('open'); }, 10);
-                resetBook();
-            } else {
-                alert("Ошибка: блок книги не найден в HTML!");
-            }
+            document.getElementById('gift-overlay').style.display = 'none'; // Закрываем подарок, если был открыт
+            
+            overlay.style.display = 'flex';
+            setTimeout(() => { overlay.classList.add('open'); }, 10);
+            resetBook();
         }
 
         function resetBook() {
-            if (typingInterval) clearTimeout(typingInterval);
+            if (typingInterval) clearInterval(typingInterval);
             
             pageLeft.innerHTML = introHtml;
             pageLeft.classList.remove('fade-out');
@@ -792,64 +778,58 @@
                 
                 let lineIndex = 0;
                 let charIndex = 0;
+                let currentLineDiv = null;
+                let cursorSpan = null;
                 let savedText = "";
 
-                if (typingInterval) clearTimeout(typingInterval);
+                if (typingInterval) clearInterval(typingInterval);
 
-                // Переписываем логику на функцию с setTimeout для избежания перегрузки браузера
-                let timeoutId = null;
-                let lineIdx = 0;
-                let charIdx = 0;
-                let savedTxt = "";
-
-                function typeNextChar() {
-                    if (lineIdx >= textData.length) {
-                        // Конец
-                        const lastCursor = container.querySelector('.cursor');
-                        if(lastCursor) lastCursor.remove();
-                        readChapters[chapterIndex] = savedTxt;
-                        backToMenuBtn.style.display = 'block';
-                        hugBtn.style.display = 'block';
-                        kissBtn.style.display = 'block';
-                        replyBtn.style.display = 'block';
-                        closeBtn.style.display = 'block';
-                        return;
-                    }
-
-                    if (charIdx === 0) {
-                        const lineDiv = document.createElement('div');
-                        lineDiv.style.marginBottom = '15px';
-                        lineDiv.style.textAlign = 'left';
-                        lineDiv.id = 'line-' + lineIdx;
-                        const cursor = document.createElement('span');
-                        cursor.className = 'cursor';
-                        lineDiv.appendChild(cursor);
-                        container.appendChild(lineDiv);
-                    }
-
-                    const currentLineDiv = document.getElementById('line-' + lineIdx);
-                    const cursor = currentLineDiv.querySelector('.cursor');
-
-                    if (charIdx < textData[lineIdx].length) {
-                        cursor.insertAdjacentText('beforebegin', textData[lineIdx][charIdx]);
-                        savedTxt += textData[lineIdx][charIdx];
-                        charIdx++;
+                typingInterval = setInterval(() => {
+                    if (charIndex === 0) {
+                        currentLineDiv = document.createElement('div');
+                        currentLineDiv.style.marginBottom = '15px';
+                        currentLineDiv.style.textAlign = 'left';
                         
-                        // Задержка 40 мс на букву (без автоскролла)
-                        let typingSpeed = (chapterIndex === 2) ? 15 : 40;
-timeoutId = setTimeout(typeNextChar, typingSpeed);
-                    } else {
-                        savedTxt += '<br>';
-                        cursor.remove();
-                        lineIdx++;
-                        charIdx = 0;
-                        // Пауза между абзацами
-                        timeoutId = setTimeout(typeNextChar, 400);
+                        cursorSpan = document.createElement('span');
+                        cursorSpan.className = 'cursor';
+                        currentLineDiv.appendChild(cursorSpan);
+                        container.appendChild(currentLineDiv);
                     }
-                }
 
-                // Запускаем печать
-                typeNextChar();
+                    if (charIndex < textData[lineIndex].length) {
+                        cursorSpan.insertAdjacentText('beforebegin', textData[lineIndex][charIndex]);
+                        savedText += textData[lineIndex][charIndex];
+                        charIndex++;
+                        
+                        pageLeft.scrollTop = pageLeft.scrollHeight;
+                        
+                    } else {
+                        savedText += '<br><br>'; 
+                        lineIndex++;
+                        charIndex = 0;
+
+                        if (lineIndex < textData.length) {
+                            cursorSpan.remove();
+                            clearInterval(typingInterval);
+                            setTimeout(() => { 
+                                typingInterval = null;
+                                startTypingLoop(container, textData, lineIndex, savedText, chapterIndex); 
+                            }, 800);
+                        } else {
+                            cursorSpan.remove();
+                            clearInterval(typingInterval);
+                            typingInterval = null;
+                            
+                            readChapters[chapterIndex] = savedText;
+                            
+                            backToMenuBtn.style.display = 'block';
+                            hugBtn.style.display = 'block';
+                            kissBtn.style.display = 'block';
+                            replyBtn.style.display = 'block';
+                            closeBtn.style.display = 'block';
+                        }
+                    }
+                }, 40);
 
                 pageLeft.classList.remove('fade-out');
                 menuContent.style.display = 'none';
@@ -857,12 +837,67 @@ timeoutId = setTimeout(typeNextChar, typingSpeed);
             }, 400);
         }
 
+        function startTypingLoop(container, textData, startLine, currentSavedText, chapterIndex) {
+            let lineIndex = startLine;
+            let charIndex = 0;
+            let currentLineDiv = null;
+            let cursorSpan = null;
+            let savedText = currentSavedText;
+
+            typingInterval = setInterval(() => {
+                if (charIndex === 0) {
+                    currentLineDiv = document.createElement('div');
+                    currentLineDiv.style.marginBottom = '15px';
+                    currentLineDiv.style.textAlign = 'left';
+                    
+                    cursorSpan = document.createElement('span');
+                    cursorSpan.className = 'cursor';
+                    currentLineDiv.appendChild(cursorSpan);
+                    container.appendChild(currentLineDiv);
+                }
+
+                if (charIndex < textData[lineIndex].length) {
+                    cursorSpan.insertAdjacentText('beforebegin', textData[lineIndex][charIndex]);
+                    savedText += textData[lineIndex][charIndex];
+                    charIndex++;
+                    
+                    pageLeft.scrollTop = pageLeft.scrollHeight;
+
+                } else {
+                    savedText += '<br><br>';
+                    lineIndex++;
+                    charIndex = 0;
+
+                    if (lineIndex < textData.length) {
+                        cursorSpan.remove();
+                        clearInterval(typingInterval);
+                        setTimeout(() => { 
+                            typingInterval = null;
+                            startTypingLoop(container, textData, lineIndex, savedText, chapterIndex); 
+                        }, 800);
+                    } else {
+                        cursorSpan.remove();
+                        clearInterval(typingInterval);
+                        typingInterval = null;
+                        
+                        readChapters[chapterIndex] = savedText;
+                        
+                        backToMenuBtn.style.display = 'block';
+                        hugBtn.style.display = 'block';
+                        kissBtn.style.display = 'block';
+                        replyBtn.style.display = 'block';
+                        closeBtn.style.display = 'block';
+                    }
+                }
+            }, 40);
+        }
+
         function backToMenu() {
             pageLeft.classList.add('fade-out');
             pageRight.classList.remove('flipped');
             
             setTimeout(() => {
-                if (typingInterval) clearTimeout(typingInterval);
+                if (typingInterval) clearInterval(typingInterval);
                 
                 pageLeft.innerHTML = introHtml;
                 pageLeft.classList.remove('fade-out');
@@ -887,6 +922,14 @@ timeoutId = setTimeout(typeNextChar, typingSpeed);
         function replyToBook() {
             closeBook(); 
             openPanel('reply');
+        }
+        
+        function askForSong() {
+            closeMusicPanel();
+            openPanel('reply');
+            document.getElementById('wish-title').textContent = "Какая твоя любимая песня?";
+            document.getElementById('wish-subtitle').textContent = "Напиши мне, и я добавлю её сюда.";
+            document.getElementById('wish-input').placeholder = "Название песни или исполнитель...";
         }
 
         function startHearts() {

@@ -776,6 +776,7 @@
                 const container = document.getElementById('current-text');
                 const textData = chapters[chapterIndex];
                 
+                let isUserScrolling = false;
                 let lineIndex = 0;
                 let charIndex = 0;
                 let currentLineDiv = null;
@@ -801,7 +802,10 @@
                         savedText += textData[lineIndex][charIndex];
                         charIndex++;
                         
-                        pageLeft.scrollTop = pageLeft.scrollHeight;
+                       // Умный автоскролл: опускаем вниз, только если пользователь не отлистал наверх
+if (pageLeft.scrollHeight - pageLeft.scrollTop - pageLeft.clientHeight < 50) {
+    pageLeft.scrollTop = pageLeft.scrollHeight;
+}
                         
                     } else {
                         savedText += '<br><br>'; 
